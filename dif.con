@@ -1,0 +1,25 @@
+upstream django{
+    server django_app:8001;
+}
+
+server {
+    listen       80;
+    server_name  localhost;
+
+    location / {
+        root   html;
+        index  index.html index.htm;
+        proxy_pass http://django;
+    }
+    location /static {
+        autoindex on;
+        alias /path/to/staticfiles;
+    }
+
+    error_page   500 502 503 504  /50x.html;
+    location = /50x.html {
+        root   html;
+    }
+}
+
+
